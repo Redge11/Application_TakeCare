@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TakeCare — Assistant d'inspection de véhicules d'occasion</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- ==================== EN-TÊTE ==================== -->
+  <header class="topbar">
+    <div class="brand" onclick="showView('dashboard')">
+      <img src="assets/logo.svg" alt="Logo TakeCare" class="brand-logo">
+      <div>
+        <h1>TakeCare</h1>
+        <span class="tagline">Assistant d'inspection de véhicules d'occasion</span>
+      </div>
+    </div>
+    <nav class="mainnav" id="mainnav">
+      <button data-view="dashboard" class="navbtn active">🏠 Accueil</button>
+      <button data-view="search" class="navbtn">🔎 Recherche</button>
+      <button data-view="database" class="navbtn">🚗 Base véhicules</button>
+      <button data-view="inspections" class="navbtn">📋 Inspections</button>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- ==================== TABLEAU DE BORD ==================== -->
+    <section id="view-dashboard" class="view active">
+      <div class="hero card">
+        <div>
+          <h2>Préparez votre visite avant d'acheter</h2>
+          <p>TakeCare génère une checklist d'inspection personnalisée selon la
+          marque, le modèle, la motorisation et l'année du véhicule que vous
+          avez repéré : problèmes connus, points à contrôler, documents à
+          demander au vendeur.</p>
+          <button class="btn primary" onclick="showView('search')">Démarrer une inspection</button>
+        </div>
+        <img src="assets/logo.svg" alt="" class="hero-logo">
+      </div>
+
+      <div class="stats-grid" id="stats-grid">
+        <div class="stat card"><span class="stat-num" id="stat-inspections">–</span><span class="stat-label">Inspections</span></div>
+        <div class="stat card"><span class="stat-num" id="stat-terminées">–</span><span class="stat-label">Terminées</span></div>
+        <div class="stat card"><span class="stat-num" id="stat-vehicules">–</span><span class="stat-label">Véhicules en base</span></div>
+        <div class="stat card"><span class="stat-num" id="stat-problemes">–</span><span class="stat-label">Problèmes détectés</span></div>
+      </div>
+
+      <div class="card">
+        <h3>Comment ça marche ?</h3>
+        <div class="steps">
+          <div class="step"><span class="step-num">1</span><p>Renseignez l'annonce (marque, modèle, année, motorisation, kilométrage, prix…).</p></div>
+          <div class="step"><span class="step-num">2</span><p>TakeCare consulte sa base automobile et génère votre checklist personnalisée.</p></div>
+          <div class="step"><span class="step-num">3</span><p>Pendant la visite, cochez chaque point : conforme, à surveiller ou problème détecté.</p></div>
+          <div class="step"><span class="step-num">4</span><p>Obtenez le bilan final et imprimez le rapport avant de négocier.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== RECHERCHE D'ANNONCE ==================== -->
+    <section id="view-search" class="view">
+      <div class="card">
+        <h2>🔎 Nouvelle inspection</h2>
+        <p class="muted">Renseignez les informations de l'annonce (Le Bon Coin, La Centrale…).
+        Les listes proviennent de la base de données ; si le modèle n'y figure pas
+        encore, une checklist universelle est générée.</p>
+        <form id="search-form" class="form-grid">
+          <label>Marque *<select id="f-brand" required><option value="">— Choisir une marque —</option></select></label>
+          <label>Modèle *<select id="f-model" required><option value="">— Choisir un modèle —</option></select></label>
+          <label>Variante connue (optionnel)<select id="f-vehicle"><option value="">— Détection automatique —</option></select></label>
+          <label>Année<input id="f-year" type="number" min="1950" max="2100" placeholder="2015"></label>
+          <label>Motorisation<input id="f-engine" type="text" placeholder="2.0 TDI 150"></label>
+          <label>Carburant<select id="f-fuel"><option value="">—</option><option>essence</option><option>diesel</option><option>hybride</option><option>électrique</option></select></label>
+          <label>Boîte de vitesses<select id="f-gearbox"><option value="">—</option><option>manuelle</option><option>automatique</option><option>DSG 7 (DQ200)</option></select></label>
+          <label>Kilométrage (km)<input id="f-mileage" type="number" min="0" placeholder="145000"></label>
+          <label>Prix demandé (€)<input id="f-price" type="number" min="0" placeholder="10500"></label>
+          <div class="form-actions">
+            <button type="submit" class="btn primary">Générer la checklist</button>
+          </div>
+        </form>
+        <div id="search-result" class="search-result"></div>
+      </div>
+    </section>
+
+    <!-- ==================== BASE VÉHICULES ==================== -->
+    <section id="view-database" class="view">
+      <div class="card">
+        <div class="row-between">
+          <div>
+            <h2>🚗 Base de données automobile</h2>
+            <p class="muted">Marques → modèles → motorisations → problèmes connus.
+            La base est enrichie progressivement : vous pouvez ajouter des données via l'API ou les formulaires ci-dessous.
+            <span class="badge warning">Les problèmes proposés sont des défauts possibles, jamais systématiques — vérifiez les sources.</span></p>
+          </div>
+          <button class="btn" onclick="openIssueModal()">＋ Ajouter un problème</button>
+        </div>
+        <div id="database-tree" class="db-tree"><p class="muted">Chargement…</p></div>
+      </div>
+    </section>
+
+    <!-- ==================== LISTE DES INSPECTIONS ==================== -->
+    <section id="view-inspections" class="view">
+      <div class="card">
+        <h2>📋 Inspections enregistrées</h2>
+        <div id="inspections-list" class="insp-list"><p class="muted">Chargement…</p></div>
+      </div>
+    </section>
+
+    <!-- ==================== DÉTAIL INSPECTION ==================== -->
+    <section id="view-inspection" class="view">
+      <div id="inspection-detail"><p class="muted">Chargement…</p></div>
+    </section>
+  </main>
+
+  <!-- ==================== MODALE D'AJOUT DE PROBLÈME ==================== -->
+  <div id="modal-issue" class="modal hidden">
+    <div class="modal-content card">
+      <div class="row-between">
+        <h3>Ajouter un problème connu</h3>
+        <button class="btn ghost" onclick="closeModal('modal-issue')">✕</button>
+      </div>
+      <p class="muted">Ne saisissez que des informations vérifiables. Le champ
+      « statut » permet de distinguer défaut documenté, défaut signalé et simple vigilance.</p>
+      <form id="issue-form" class="form-grid">
+        <label>Véhicule concerné *<select id="i-vehicle" required><option value="">— Choisir un véhicule —</option></select></label>
+        <label>Statut<select id="i-status"><option value="defaut_possible">Défaut signalé (non systématique)</option><option value="defaut_documente">Défaut documenté (rappel constructeur)</option><option value="point_vigilance">Point de vigilance</option></select></label>
+        <label>Nom du problème *<input id="i-name" required placeholder="Vanne EGR encrassée"></label>
+        <label>Catégorie<select id="i-category"><option>moteur</option><option>boîte de vitesses</option><option>électronique</option><option>transmission</option><option>suspension</option><option>freinage</option><option>carrosserie</option><option>divers</option></select></label>
+        <label>Gravité<select id="i-severity"><option>moyen</option><option>faible</option><option>élevé</option></select></label>
+        <label>Description *<textarea id="i-description" required rows="3"></textarea></label>
+        <label>Symptômes observables<textarea id="i-symptoms" rows="2"></textarea></label>
+        <label>Points à vérifier<textarea id="i-check" rows="2"></textarea></label>
+        <label>Conséquences possibles<textarea id="i-consequences" rows="2"></textarea></label>
+        <label>Coût estimatif de réparation<input id="i-cost" placeholder="≈ 300 à 600 € (à vérifier)"></label>
+        <label>Source / référence<input id="i-source" placeholder="Campagne de rappel… (à vérifier)"></label>
+        <div class="form-actions">
+          <button type="submit" class="btn primary">Enregistrer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <footer class="footer">
+    <p>TakeCare — projet pédagogique d'étude de cas DevOps. L'indicateur proposé
+    reflète uniquement les contrôles réalisés par l'utilisateur : TakeCare ne
+    certifie pas l'état mécanique d'un véhicule.</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
