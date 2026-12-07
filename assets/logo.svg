@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Logo TakeCare">
+  <!-- Fond bleu nuit, coins arrondis -->
+  <rect width="512" height="512" rx="96" fill="#12294A"/>
+
+  <!-- Silhouette de voiture -->
+  <g>
+    <path d="M112 268c0-20 10-36 28-42l38-58c8-12 20-19 35-19h86c15 0 27 7 35 19l38 58c18 6 28 22 28 42v30c0 10-8 18-18 18h-22a44 44 0 0 1-86 8h-58a44 44 0 0 1-86-8h-20c-10 0-18-8-18-18z" fill="#F4F7FB"/>
+    <rect x="178" y="196" width="66" height="50" rx="12" fill="#12294A"/>
+    <rect x="256" y="196" width="66" height="50" rx="12" fill="#12294A"/>
+    <circle cx="164" cy="322" r="30" fill="#12294A"/>
+    <circle cx="164" cy="322" r="12" fill="#F4F7FB"/>
+    <circle cx="348" cy="322" r="30" fill="#12294A"/>
+    <circle cx="348" cy="322" r="12" fill="#F4F7FB"/>
+  </g>
+
+  <!-- Médaillon de contrôle vert -->
+  <circle cx="360" cy="136" r="62" fill="#27C268"/>
+  <path d="M332 138l22 22 38-44" stroke="#FFFFFF" stroke-width="15" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Nom de l'application -->
+  <text x="256" y="398" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="66" font-weight="bold" fill="#F4F7FB">TakeCare</text>
+  <text x="256" y="444" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="bold" letter-spacing="5" fill="#F5A623">AUTO INSPECTION</text>
+</svg>
