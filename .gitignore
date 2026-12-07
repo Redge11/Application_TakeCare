@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+
+# Base de données locale (générée à l'exécution par seed.py / app.py)
+backend/database/*.db
+
+# Photos envoyées par les utilisateurs
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Variables d'environnement (ne jamais publier de secrets)
+.env
+
+# Fichiers temporaires et système
+.DS_Store
+Thumbs.db
+node_modules/
