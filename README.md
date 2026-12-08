@@ -67,6 +67,12 @@ Palette : bleu nuit `#0F2742`, blanc, gris, avec des accents de vert `#2ECC71`
 - **Rapport d'inspection** : indicateur global d'état, problèmes détectés, points à surveiller, éléments non vérifiés, disclaimer, **impression / export PDF** via le navigateur.
 - **Gestion des inspections** : créer, consulter, terminer, supprimer ; les véhicules déjà inspectés restent consultables (snapshot des annonces).
 
+**Captures d'écran** : les captures de l'application (tableau de bord, recherche
+d'annonce, checklist, points spécifiques au modèle, bilan final, base véhicules,
+vue mobile) sont regroupées dans [`assets/screenshots/`](assets/screenshots/) —
+la liste exacte des fichiers attendus et la procédure de génération sont
+décrites dans le [guide des captures](assets/screenshots/README.md).
+
 ## 5. Technologies utilisées
 
 | Couche | Choix | Pourquoi |
@@ -260,22 +266,23 @@ Quatre Issues organisent le projet (assignées au membre responsable) :
 3. **Développement de l'interface frontend** — HTML/CSS/JS, logo, dashboard, formulaire de recherche, checklist interactive.
 4. **Connexion frontend/backend et documentation** — appels `fetch` vers l'API, rapport final, README complet, captures d'écran.
 
-Pull Requests réalisées :
+Pull Requests réalisées (vérifiées et relues avant chaque fusion) :
 
-- **PR #1** : `back` → `main` — backend complet (API + BDD + tests 13/13) *vérifiée avant fusion*.
-- **PR #2** : `front` → `main` — frontend complet + documentation *vérifiée avant fusion* (test manuel de tous les parcours + tests backend relancés).
+- **PR #5** : `back` → `main` — backend complet (API + BDD + tests pytest 13/13 relancés), *ferme les issues #1 et #2*.
+- **PR #6** : `front` → `main` — frontend complet + logo + documentation, vérifiée par un test manuel de tous les parcours (recherche → checklist → bilan), *ferme les issues #3 et #4*.
 
 ## 15. Répartition du travail entre les collaborateurs
 
 | Rôle | Membre GitHub | Missions réalisées |
 |---|---|---|
-| Membre A — **Back & Data** (branche `back`) | *(à compléter avec le pseudo GitHub du Membre A)* | Architecture Flask, schéma relationnel SQLite, modèles SQLAlchemy, routes CRUD de l'API, moteur de checklist, données de démonstration documentées, tests pytest |
-| Membre B — **Front, Visuel & Doc** (branche `front`) | *(à compléter avec le pseudo GitHub du Membre B)* | Logo, maquette et interface HTML/CSS responsive, JavaScript de connexion à l'API, checklist interactive et rapport, README, captures d'écran |
+| Membre A — **Back & Data** (branche `back`) | [@K0aalan](https://github.com/K0aalan) | Architecture Flask, schéma relationnel SQLite, modèles SQLAlchemy, routes CRUD de l'API, moteur de checklist, données de démonstration documentées, tests pytest |
+| Membre B — **Front, Visuel & Doc** (branche `front`) | [@Majid017](https://github.com/Majid017) | Logo, maquette et interface HTML/CSS responsive, JavaScript de connexion à l'API, checklist interactive et rapport, README, captures d'écran |
 
-> Remarque : les pseudos GitHub exacts des collaborateurs sont à compléter par
-> l'équipe dans cette section (ils ne sont pas connus au moment de la
-> rédaction). La répartition des dossiers `/backend` vs `/frontend` suit
-> strictement le cahier des charges.
+> Remarque : [@K0aalan](https://github.com/K0aalan) et [@Majid017](https://github.com/Majid017)
+> sont les deux collaborateurs du dépôt. La correspondance rôle ↔ membre
+> (backend / frontend) est à confirmer par l'équipe et s'ajuste en une ligne.
+> La répartition des dossiers `/backend` vs `/frontend` suit strictement le
+> cahier des charges.
 
 ## 16. Retour d'expérience sur l'utilisation de l'IA
 
